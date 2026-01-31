@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FROTA CONTREL - Gestão de Documentos</title>
+    
+    <!-- PWA & Mobile Optimization -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CONTREL">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#020617">
+    
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwMCIgZmlsbD0iIzI1NjNlYiIvPgogIDxwYXRoIGQ9Ik0xMjAgMTgwYzAtMjAgMjAtNDAgNDAtNDBoMTkyYzIwIDAgNDAgMjAgNDAgNDB2MTgwSDEyMHoiIGZpbGw9IiNmZmZmZmYiLz4KICA8cGF0aCBkPSJNMTQwIDE4MGgyMzJ2OTBIMTQweiIgZmlsbD0iIzAyMDYxNyIvPgogIDxyZWN0IHg9IjE4MCIgeT0iMjkwIiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjUwIiByeD0iNSIgZmlsbD0iI2NiZDVlMSIvPgogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjMxNSIgcj0iMjIiIGZpbGw9IiNmYmJmMjQiLz4KICA8Y2lyY2xlIGN4PSIzNjIiIGN5PSIzMTUiIHI9IjIyIiBmaWxsPSIjZmJiZjI0Ii8+CiAgPHJlY3QgeD0iMjIwIiB5PSIzNTAiIHdpZHRoPSI3MiIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiMxZTI5M2IiLz4KICA8cGF0aCBkPSJNMTAwIDM2MGgzMTJjMTAgMCAxMCAxNSAxMCAyNXYxNWMwIDEwLTEwIDEwLTEwIDEwSDEwMGMtMTAgMC0xMCAwLTEwLTEwdi0xNWMwLTEwIDAtMjUgMTAtMjV6IiBmaWxsPSIjMWUyOTNiIi8+CiAgPHJlY3QgeD0iODUiIHk9IjIwMCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjUwIiByeD0iNSIgZmlsbD0iI2ZmZmZmZiIvPgogIDxyZWN0IHg9IjQxMiIgeT0iMjAwIiB3aWR0aD0iMTUiIGhlaWdodD0iNTAiIHJ4PSI1IiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPg==">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwMCIgZmlsbD0iIzI1NjNlYiIvPgogIDxwYXRoIGQ9Ik0xMjAgMTgwYzAtMjAgMjAtNDAgNDAtNDBoMTkyYzIwIDAgNDAgMjAgNDAgNDB2MTgwSDEyMHoiIGZpbGw9IiNmZmZmZmYiLz4KICA8cGF0aCBkPSJNMTQwIDE4MGgyMzJ2OTBIMTQweiIgZmlsbD0iIzAyMDYxNyIvPgogIDxyZWN0IHg9IjE4MCIgeT0iMjkwIiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjUwIiByeD0iNSIgZmlsbD0iI2NiZDVlMSIvPgogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjMxNSIgcj0iMjIiIGZpbGw9IiNmYmJmMjQiLz4KICA8Y2lyY2xlIGN4PSIzNjIiIGN5PSIzMTUiIHI9IjIyIiBmaWxsPSIjZmJiZjI0Ii8+CiAgPHJlY3QgeD0iMjIwIiB5PSIzNTAiIHdpZHRoPSI3MiIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiMxZTI5M2IiLz4KICA8cGF0aCBkPSJNMTAwIDM2MGgzMTJjMTAgMCAxMCAxNSAxMCAyNXYxNWMwIDEwLTEwIDEwLTEwIDEwSDEwMGMtMTAgMC0xMCAwLTEwLTEwdi0xNWMwLTEwIDAtMjUgMTAtMjV6IiBmaWxsPSIjMWUyOTNiIi8+CiAgPHJlY3QgeD0iODUiIHk9IjIwMCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjUwIiByeD0iNSIgZmlsbD0iI2ZmZmZmZiIvPgogIDxyZWN0IHg9IjQxMiIgeT0iMjAwIiB3aWR0aD0iMTUiIGhlaWdodD0iNTAiIHJ4PSI1IiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPg==">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'sans-serif'] },
+            colors: {
+              brand: {
+                DEFAULT: 'var(--brand-color)',
+                hover: 'var(--brand-color-hover)',
+                light: 'var(--brand-color-light)',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        :root {
+          --brand-color: #2563eb;
+          --brand-color-hover: #1d4ed8;
+          --brand-color-light: #eff6ff;
+        }
+        body { background-color: #f8fafc; margin: 0; padding: 0; }
+        .dark body { background-color: #020617; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        #root { min-height: 100vh; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "xlsx": "https://esm.sh/xlsx@^0.18.5",
+    "exceljs": "https://esm.sh/exceljs@^4.4.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+    
+    <!-- Script Principal -->
+    <script type="module" src="./index.tsx"></script>
+
+    <script>
+      // Aplicar tema e cores instantaneamente antes do React montar
+      try {
+        const savedTheme = localStorage.getItem('fg_theme') || 'light';
+        if (savedTheme === 'dark' || (savedTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+        const savedAccentStr = localStorage.getItem('fg_accent_data');
+        if (savedAccentStr) {
+          const savedAccent = JSON.parse(savedAccentStr);
+          document.documentElement.style.setProperty('--brand-color', savedAccent.primary);
+          document.documentElement.style.setProperty('--brand-color-hover', savedAccent.hover);
+          document.documentElement.style.setProperty('--brand-color-light', savedAccent.light);
+        }
+      } catch (e) { console.error("Theme init error", e); }
+
+      // Registro do Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('SW online'))
+            .catch(err => console.error('SW offline', err));
+        });
+      }
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
